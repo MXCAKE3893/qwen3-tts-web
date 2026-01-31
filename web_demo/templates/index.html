@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen3-TTS Voice Cloning Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ Voice Cloning Demo</h1>
+            <p class="subtitle">あなたの声をコピーして、好きなテキストを読み上げます</p>
+        </header>
+
+        <main>
+            <section class="card ref-section">
+                <h2>📢 参照音声</h2>
+                <p class="description">コピーしたい声を録音するか、ファイルをアップロードしてください</p>
+
+                <div class="audio-source-toggle">
+                    <button id="btn-record-mode" class="toggle-btn active">🎤 録音</button>
+                    <button id="btn-upload-mode" class="toggle-btn">📁 アップロード</button>
+                </div>
+
+                <div id="record-panel" class="panel">
+                    <div class="script-mode-toggle">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="use-script" checked>
+                            <span>台本を使用する（推奨）</span>
+                        </label>
+                    </div>
+
+                    <div id="script-panel" class="script-panel">
+                        <p class="script-instruction">以下の台本を読み上げて録音してください：</p>
+                        <div class="script-box" id="script-text">
+                            こんにちは、私の声をコピーしてください。今日はとても良い天気ですね。音声合成の技術は日々進化しています。
+                        </div>
+                        <button id="btn-new-script" class="secondary-btn">🔄 別の台本を表示</button>
+                    </div>
+
+                    <div id="custom-text-panel" class="hidden">
+                        <div class="form-group">
+                            <label for="ref-text-custom">文字起こし（録音した内容を入力）</label>
+                            <textarea id="ref-text-custom" rows="3" placeholder="録音した音声の内容を正確に入力してください..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="record-controls">
+                        <button id="btn-record" class="record-btn">
+                            <span class="record-icon"></span>
+                            <span id="record-label">録音開始</span>
+                        </button>
+                        <div id="recording-indicator" class="hidden">
+                            <span class="pulse"></span> 録音中...
+                        </div>
+                    </div>
+                    <audio id="recorded-audio" controls class="audio-player hidden"></audio>
+                </div>
+
+                <div id="upload-panel" class="panel hidden">
+                    <label class="file-upload">
+                        <input type="file" id="ref-audio-file" accept="audio/*">
+                        <span>📂 ファイルを選択</span>
+                    </label>
+                    <audio id="uploaded-audio" controls class="audio-player hidden"></audio>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label for="ref-text-upload">文字起こし（アップロードした音声の内容を入力）</label>
+                        <textarea id="ref-text-upload" rows="3" placeholder="音声の内容を正確に入力してください..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card target-section">
+                <h2>✍️ 生成テキスト</h2>
+                <p class="description">読み上げさせたいテキストを入力してください</p>
+
+                <div class="form-group">
+                    <label for="tts-text">テキスト</label>
+                    <textarea id="tts-text" rows="4" placeholder="例: こんにちは、今日はいい天気ですね。"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="speed">話速: <span id="speed-value">1.0</span>x</label>
+                    <input type="range" id="speed" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+
+                <button id="btn-generate" class="generate-btn">
+                    🚀 音声を生成
+                </button>
+            </section>
+
+            <section class="card result-section hidden" id="result-section">
+                <h2>🔊 生成結果</h2>
+                <audio id="result-audio" controls class="audio-player"></audio>
+            </section>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>音声を生成中...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Qwen3-TTS</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
